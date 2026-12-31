@@ -48,7 +48,7 @@ internal class AnswerCardView(
     private fun px(dp: Int): Int = (dp * density).roundToInt()
 
     private val titleView = TextView(context).apply {
-        setTextColor(0xff22d3ee.toInt())
+        setTextColor(0xff39ff14.toInt())
         textSize = 12.5f
         typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         maxLines = 1
@@ -73,7 +73,7 @@ internal class AnswerCardView(
 
     private val copyBtn = TextView(context).apply {
         text = context.getString(R.string.answer_card_copy)
-        setTextColor(0xff22d3ee.toInt())
+        setTextColor(0xff39ff14.toInt())
         textSize = 12f
         typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         background = GradientDrawable().apply {
@@ -132,7 +132,7 @@ internal class AnswerCardView(
         textSize = 12f
         typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         background = GradientDrawable().apply {
-            setColor(0xff22d3ee.toInt())
+            setColor(0xff39ff14.toInt())
             cornerRadius = px(999).toFloat()
         }
         setPadding(px(12), px(6), px(12), px(6))
@@ -325,7 +325,7 @@ internal class AnswerCardView(
             entities.forEach { entity ->
                 val chip = TextView(context).apply {
                     text = entityChipLabel(entity)
-                    setTextColor(0xff22d3ee.toInt())
+                    setTextColor(0xff39ff14.toInt())
                     textSize = 11.5f
                     typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
                     background = GradientDrawable().apply {
@@ -368,7 +368,7 @@ internal class AnswerCardView(
         col.addView(
             TextView(context).apply {
                 text = field.label.uppercase()
-                setTextColor(0xff22d3ee.toInt())
+                setTextColor(0xff39ff14.toInt())
                 textSize = 10.5f
                 letterSpacing = 0.04f
                 typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
@@ -391,7 +391,7 @@ internal class AnswerCardView(
         if (field.isUrl && (field.value.startsWith("https://", true) || field.value.startsWith("http://", true))) {
             val openBtn = TextView(context).apply {
                 text = "↗"
-                setTextColor(0xff22d3ee.toInt())
+                setTextColor(0xff39ff14.toInt())
                 textSize = 13f
                 gravity = Gravity.CENTER
                 background = GradientDrawable().apply {
@@ -405,7 +405,7 @@ internal class AnswerCardView(
 
         val rowCopy = TextView(context).apply {
             text = context.getString(R.string.answer_card_copy)
-            setTextColor(0xff22d3ee.toInt())
+            setTextColor(0xff39ff14.toInt())
             textSize = 11.5f
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
             background = GradientDrawable().apply {

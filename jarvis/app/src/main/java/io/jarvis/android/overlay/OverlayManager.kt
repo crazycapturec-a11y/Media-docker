@@ -92,7 +92,7 @@ class OverlayManager(
         windowMgr.addView(cursorOverlay, makeParams(MATCH_PARENT, MATCH_PARENT, FLAG_NOT_TOUCHABLE))
     }
 
-    fun setPillState(label: String, accentColor: Int = 0xff22d3ee.toInt()) {
+    fun setPillState(label: String, accentColor: Int = 0xff39ff14.toInt()) {
         floatingPill.setState(label, accentColor)
         cursorOverlay.setAccentColor(accentColor)
     }

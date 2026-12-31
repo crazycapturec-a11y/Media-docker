@@ -25,7 +25,7 @@ internal class VoiceBarsView(context: Context) : View(context) {
     private val velocity = FloatArray(VoiceLevels.BANDS) { 0f }
     private var lastFrameMs = 0L
     private var running = false
-    private var modeTint = 0xff22d3ee.toInt()
+    private var modeTint = 0xff39ff14.toInt()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }

@@ -104,7 +104,7 @@ internal class FloatingHudPill(
         post { reportDockSlot() }
     }
 
-    fun setState(label: String, accentColor: Int = 0xff22d3ee.toInt()) {
+    fun setState(label: String, accentColor: Int = 0xff39ff14.toInt()) {
         statusLabel.text = label
         bars.setAccentColor(accentColor)
         post { reportDockSlot() }

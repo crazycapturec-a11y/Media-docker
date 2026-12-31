@@ -104,7 +104,7 @@ internal class RestrictedSettingsGuideView(context: Context) : View(context) {
         val sub = if (isSamsung && step >= 2) "$caption (Samsung)" else caption
         drawLabel(canvas, sub, 16f, 224f, 12.5f, 0xffa1a8b3.toInt(), bold = false)
         for (i in 0 until 4) {
-            paint.color = if (i == step) 0xff22d3ee.toInt() else 0x55a1a8b3
+            paint.color = if (i == step) 0xff39ff14.toInt() else 0x55a1a8b3
             canvas.drawCircle(276f + i * 14f, 224f, 3.2f, paint)
         }
 
@@ -133,7 +133,7 @@ internal class RestrictedSettingsGuideView(context: Context) : View(context) {
         paint.color = 0xff181c24.toInt()
         c.drawRoundRect(16f, 64f, 324f, 126f, 16f, 16f, paint)
         drawLabel(c, installedLabel, 32f, 87f, 14.5f, Color.WHITE, bold = true)
-        drawLabel(c, controls, 32f, 108f, 12.5f, 0xff22d3ee.toInt(), false)
+        drawLabel(c, controls, 32f, 108f, 12.5f, 0xff39ff14.toInt(), false)
         drawPulse(c, 294f, 95f, phase)
     }
 
@@ -143,7 +143,7 @@ internal class RestrictedSettingsGuideView(context: Context) : View(context) {
         c.drawRoundRect(16f, 68f, 324f, 128f, 18f, 18f, paint)
         drawLabel(c, offLabel, 32f, 98f, 15f, Color.WHITE, bold = false)
         val slide = (phase * 1.4f).coerceIn(0f, 1f)
-        val trackColor = if (slide > 0.5f) 0xff3b82f6.toInt() else 0xff4b5563.toInt()
+        val trackColor = if (slide > 0.5f) 0xff39ff14.toInt() else 0xff4b5563.toInt()
         paint.color = trackColor
         c.drawRoundRect(268f, 86f, 308f, 110f, 12f, 12f, paint)
         paint.color = Color.WHITE
@@ -166,7 +166,7 @@ internal class RestrictedSettingsGuideView(context: Context) : View(context) {
     private fun drawPulse(c: Canvas, cx: Float, cy: Float, phase: Float) {
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2f
-        paint.color = 0xff22d3ee.toInt()
+        paint.color = 0xff39ff14.toInt()
         paint.alpha = ((1f - phase) * 230).toInt().coerceIn(0, 255)
         c.drawCircle(cx, cy, 8f + phase * 18f, paint)
         paint.style = Paint.Style.FILL

@@ -48,7 +48,7 @@ internal class FloatingRecorderPill(
         typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         gravity = Gravity.CENTER
         background = GradientDrawable().apply {
-            setColor(0xff22d3ee.toInt())
+            setColor(0xff39ff14.toInt())
             cornerRadius = dp(999).toFloat()
         }
         setPadding(dp(7), dp(2), dp(7), dp(2))

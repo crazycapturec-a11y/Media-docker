@@ -385,7 +385,7 @@ internal class PointerView(context: Context) : FrameLayout(context) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val path = Path()
         private val cornerEffect = CornerPathEffect(1.2f * density)
-        private var currentColor = 0xff22d3ee.toInt()
+        private var currentColor = 0xff39ff14.toInt()
         private var targetColor = currentColor
         private var colorAnim: ValueAnimator? = null
         private var rippleProgress = 1f

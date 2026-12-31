@@ -47,7 +47,7 @@ internal class InkView(context: Context) : View(context) {
         label: String = "",
         colorHex: String = "#22D3EE",
     ): Boolean {
-        val color = runCatching { Color.parseColor(colorHex) }.getOrDefault(0xff22d3ee.toInt())
+        val color = runCatching { Color.parseColor(colorHex) }.getOrDefault(0xff39ff14.toInt())
         val radiusPx = radiusDp.coerceIn(16f, 120f) * density
         if (marks.size >= MAX_MARKS) marks.removeAt(0)
         marks += RingMark(

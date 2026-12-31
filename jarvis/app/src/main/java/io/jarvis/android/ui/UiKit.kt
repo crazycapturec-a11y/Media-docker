@@ -26,24 +26,24 @@ import io.jarvis.android.R
 import kotlin.math.roundToInt
 
 /**
- * Jarvis v2 OLED design tokens and reusable tactile UI primitives.
+ * LUNA design tokens (black + neon green) and reusable tactile UI primitives.
  * Pure #000000 canvas, #111318 surfaces, crisp single borders, high-contrast pills,
  * and consistent edge-to-edge WindowInsets handling on Android 15/16.
  */
 internal object UiKit {
-    const val BG = 0xff000000.toInt()
-    const val SURFACE = 0xff111318.toInt()
-    const val SURFACE_ALT = 0xff181c24.toInt()
-    const val BORDER = 0xff232836.toInt()
-    const val ACCENT = 0xff3b82f6.toInt()
-    const val CYAN = 0xff22d3ee.toInt()
-    const val GREEN = 0xff22c55e.toInt()
+    const val BG = 0xff050505.toInt()
+    const val SURFACE = 0xff101410.toInt()
+    const val SURFACE_ALT = 0xff17351c.toInt()
+    const val BORDER = 0xff1d2a20.toInt()
+    const val ACCENT = 0xff39ff14.toInt()
+    const val CYAN = 0xff39ff14.toInt()
+    const val GREEN = 0xff39ff14.toInt()
     const val AMBER = 0xfff59e0b.toInt()
     const val DANGER = 0xffef4444.toInt()
-    const val TEXT = 0xfff4f6fa.toInt()
-    const val MUTED = 0xffa1a8b3.toInt()
-    const val CTA_FILL = 0xffffffff.toInt()
-    const val CTA_INK = 0xff0a0d12.toInt()
+    const val TEXT = 0xfff5f5f5.toInt()
+    const val MUTED = 0xff858585.toInt()
+    const val CTA_FILL = 0xff39ff14.toInt()
+    const val CTA_INK = 0xff050505.toInt()
 
     fun dp(ctx: Context, value: Int): Int =
         (value * ctx.resources.displayMetrics.density).roundToInt()

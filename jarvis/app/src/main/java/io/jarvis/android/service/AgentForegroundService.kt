@@ -358,7 +358,7 @@ class AgentForegroundService : Service() {
                 onStatus = { statusText ->
                     _status.value = statusText
                     main.post {
-                        ov.setPillState(statusText, 0xff22d3ee.toInt())
+                        ov.setPillState(statusText, 0xff39ff14.toInt())
                         ov.announce(statusText)
                     }
                 },
@@ -422,7 +422,7 @@ class AgentForegroundService : Service() {
         ov.connected(voice = false)
         ov.targetChanged(true)
         ov.setCursorBusy(true)
-        ov.setPillState(getString(R.string.working), 0xff3b82f6.toInt())
+        ov.setPillState(getString(R.string.working), 0xff39ff14.toInt())
         _status.value = getString(R.string.working)
 
         val pulseJob = scope.launch {
@@ -502,7 +502,7 @@ class AgentForegroundService : Service() {
                     main.post {
                         ov.connected(voice = true)
                         ov.targetChanged(true)
-                        ov.setPillState(getString(R.string.listening), 0xff22d3ee.toInt())
+                        ov.setPillState(getString(R.string.listening), 0xff39ff14.toInt())
                         _status.value = getString(R.string.listening)
                     }
                     audioStreamer = AudioStreamer(scope) { pcm ->
@@ -564,7 +564,7 @@ class AgentForegroundService : Service() {
                             main.post {
                                 if (active === this@AgentForegroundService) {
                                     ov.setCursorBusy(false)
-                                    ov.setPillState(getString(R.string.listening), 0xff22d3ee.toInt())
+                                    ov.setPillState(getString(R.string.listening), 0xff39ff14.toInt())
                                 }
                             }
                         }
@@ -594,7 +594,7 @@ class AgentForegroundService : Service() {
                             main.post {
                                 if (active === this@AgentForegroundService) {
                                     ov.setCursorBusy(false)
-                                    ov.setPillState(getString(R.string.listening), 0xff22d3ee.toInt())
+                                    ov.setPillState(getString(R.string.listening), 0xff39ff14.toInt())
                                 }
                             }
                         }
