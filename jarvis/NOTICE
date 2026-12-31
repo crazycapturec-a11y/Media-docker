@@ -1,0 +1,32 @@
+Jarvis
+Copyright 2026 Jarvis Contributors
+License: Apache License, Version 2.0 (see LICENSE)
+
+DERIVATIVE WORK NOTICE (Apache License 2.0, Section 4)
+Jarvis is a modified fork of AirPilot, originally created by Peter Adel and the
+AirPilot Contributors, and is distributed under the same Apache License 2.0.
+
+Original project:    AirPilot
+Copyright:           Copyright 2026 Peter Adel / AirPilot Contributors
+Original repository: https://github.com/0PeterAdel/airpilot
+Original website:    https://0peteradel.github.io/airpilot/
+
+Changes made in this fork (Section 4(b)):
+- Renamed the product from "AirPilot" to "Jarvis" (package io.jarvis.android,
+  app name, resources, docs, and website).
+- Removed Arabic localization (values-ar, RTL layout, Arabic website and store
+  listing) and the Arabic-specific UI branches.
+- Changed the update checker and links to point at a placeholder repository
+  that must be configured by the maintainer of this fork.
+
+ATTRIBUTION NOTICE (Apache License 2.0, Section 4(d))
+Any redistribution of this source code, compiled binaries, or derivative works
+must retain this NOTICE file and include attribution to AirPilot and a link to
+the original repository above in the documentation, release notes, or an About
+screen.
+
+TRADEMARK NOTICE (Apache License 2.0, Section 6)
+This fork does not use the AirPilot name, logo, or Orb mark for endorsement or
+branding. Those marks remain the property of the original project owner.
+"Jarvis" is a name used here for this fork only; check trademark availability
+before distributing publicly.
