@@ -1,0 +1,8 @@
+# Default owner for all files in Jarvis
+* @YOUR-GITHUB-USER
+
+# Security, CI/CD, and release workflows
+/.github/ @YOUR-GITHUB-USER
+/SECURITY.md @YOUR-GITHUB-USER
+/app/src/main/java/io/jarvis/android/safety/ @YOUR-GITHUB-USER
+/app/src/main/java/io/jarvis/android/memory/ @YOUR-GITHUB-USER
