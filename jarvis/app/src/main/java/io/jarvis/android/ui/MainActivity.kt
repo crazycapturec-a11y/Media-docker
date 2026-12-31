@@ -573,12 +573,29 @@ class MainActivity : ComponentActivity() {
         homeMoreBtn = more
         frame.addView(more, FrameLayout.LayoutParams(UiKit.dp(this, 44), UiKit.dp(this, 44), Gravity.TOP or Gravity.END))
 
-        val brand = TextView(this).apply {
-            text = getString(R.string.app_name)
-            setTextColor(UiKit.TEXT)
-            textSize = 18f
-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+        val brand = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            addView(
+                android.widget.ImageView(this@MainActivity).apply {
+                    setImageResource(R.drawable.ic_luna_moon)
+                    setColorFilter(UiKit.ACCENT)
+                    contentDescription = getString(R.string.app_name)
+                },
+                LinearLayout.LayoutParams(UiKit.dp(this@MainActivity, 22), UiKit.dp(this@MainActivity, 22)),
+            )
+            addView(
+                TextView(this@MainActivity).apply {
+                    text = getString(R.string.app_name)
+                    setTextColor(UiKit.TEXT)
+                    textSize = 18f
+                    letterSpacing = 0.18f
+                    typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+                },
+                LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+                    marginStart = UiKit.dp(this@MainActivity, 8)
+                },
+            )
         }
         frame.addView(brand, FrameLayout.LayoutParams(WRAP_CONTENT, UiKit.dp(this, 44), Gravity.TOP or Gravity.START))
 
@@ -744,7 +761,65 @@ class MainActivity : ComponentActivity() {
             },
             FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM),
         )
-        return frame
+
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(frame, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+            addView(buildBottomNav("home"), LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        }
+    }
+
+    /**
+     * LUNA bottom navigation. Every tab opens an existing feature; nothing is a placeholder.
+     *  Home       -> this screen
+     *  Assistant  -> start / stop the voice agent (same as tapping the orb)
+     *  Automations-> Routines (saved + recorded automations)
+     *  Memory     -> Memory center
+     *  Settings   -> the full menu (providers, wake word, scheduled tasks, keep-alive, updates...)
+     */
+    private fun buildBottomNav(active: String): View {
+        val tabs = listOf(
+            Triple("home", getString(R.string.nav_home)) { },
+            Triple("assistant", getString(R.string.nav_assistant)) { handleOrbTap() },
+            Triple("automations", getString(R.string.nav_automations)) {
+                startActivity(Intent(this, RoutinesActivity::class.java))
+            },
+            Triple("memory", getString(R.string.nav_memory)) {
+                startActivity(Intent(this, MemoryActivity::class.java))
+            },
+            Triple("settings", getString(R.string.nav_settings)) { showOverflowMenu() },
+        )
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setBackgroundColor(UiKit.SURFACE)
+            val h = UiKit.dp(this@MainActivity, 8)
+            setPadding(h, UiKit.dp(this@MainActivity, 8), h, UiKit.dp(this@MainActivity, 12))
+        }
+        tabs.forEach { (id, label, action) ->
+            val selected = id == active
+            bar.addView(
+                TextView(this).apply {
+                    text = label
+                    gravity = Gravity.CENTER
+                    textSize = 12f
+                    setTextColor(if (selected) UiKit.ACCENT else UiKit.MUTED)
+                    typeface = Typeface.create("sans-serif-medium", if (selected) Typeface.BOLD else Typeface.NORMAL)
+                    setPadding(0, UiKit.dp(this@MainActivity, 10), 0, UiKit.dp(this@MainActivity, 10))
+                    background = if (selected) {
+                        UiKit.roundedBg(this@MainActivity, UiKit.SURFACE_ALT, 999, UiKit.BORDER)
+                    } else {
+                        null
+                    }
+                    setOnClickListener { action() }
+                },
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply {
+                    marginStart = UiKit.dp(this@MainActivity, 3)
+                    marginEnd = UiKit.dp(this@MainActivity, 3)
+                },
+            )
+        }
+        return bar
     }
 
     private fun currentAccessibilityState(): AccessibilityState {
