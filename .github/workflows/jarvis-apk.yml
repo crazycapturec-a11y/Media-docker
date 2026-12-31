@@ -44,8 +44,23 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
+        id: build
         working-directory: jarvis
-        run: chmod +x gradlew && ./gradlew --no-daemon :app:assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Surface build errors as annotations
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "^e: |What went wrong|Execution failed|FAILED|Could not " -A2 "$RUNNER_TEMP/build.log" \
+            | head -80 | while IFS= read -r line; do
+              clean=$(echo "$line" | tr -d '\r' | sed 's/%/%25/g; s/\r/%0D/g; s/\n/%0A/g')
+              echo "::error::$clean"
+            done
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
