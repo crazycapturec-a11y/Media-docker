@@ -64,18 +64,13 @@ class PromptBuilderTest {
     }
 
     @Test
-    fun `both system prompts include Jarvis creator identity repo links and memory tools`() {
+    fun `both system prompts include Jarvis identity and memory tools`() {
         for (prompt in listOf(PromptBuilder.SMART_VISION_SYSTEM_PROMPT, PromptBuilder.GEMINI_LIVE_SYSTEM_PROMPT)) {
-            assertTrue(prompt.contains(PromptBuilder.CREATOR_NAME))
-            assertTrue(prompt.contains(PromptBuilder.GITHUB_PROFILE_URL))
-            assertTrue(prompt.contains(PromptBuilder.REPO_URL))
-            assertTrue(prompt.contains(PromptBuilder.WEBSITE_URL))
+            assertTrue(prompt.contains("forked from AirPilot"))
             assertTrue(prompt.contains("save_memory"))
             assertTrue(prompt.contains("recall_memory"))
             assertTrue(prompt.contains("forget_memory"))
             assertTrue(prompt.contains("zero-prompt"))
-            assertTrue(prompt.contains("Egyptian software engineer"))
-            assertTrue(prompt.contains("genuine pride"))
         }
     }
 
