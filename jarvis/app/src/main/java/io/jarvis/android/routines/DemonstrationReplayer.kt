@@ -93,7 +93,7 @@ object DemonstrationReplayer {
                             UiSelectorMatcher.MatchTier.TIER2_FUZZY_ATTR -> "fuzzy"
                             UiSelectorMatcher.MatchTier.TIER3_SPATIAL -> "near"
                         }
-                        return StepOutcome(true, "${step.describe(false)} [$tierTag]")
+                        return StepOutcome(true, "${step.describe()} [$tierTag]")
                     }
                 }
             }
@@ -208,7 +208,7 @@ object DemonstrationReplayer {
                 appendLine("Upcoming step: ${routineCtx.nextStepHint}")
             }
             appendLine("App: $pkg")
-            appendLine("Expected step: ${step.describe(false)}")
+            appendLine("Expected step: ${step.describe()}")
             appendLine("Recorded selector: id=${selector.resourceId}, text=${selector.text}, desc=${selector.contentDesc}, parent=${selector.parentHint}, pos=(${selector.normX},${selector.normY})")
             appendLine("Current UI elements:")
             appendLine(table.take(3_000))
@@ -273,7 +273,7 @@ object DemonstrationReplayer {
         } else {
             null
         }
-        return StepOutcome(true, "${step.describe(false)} [AI healed]", healedStep = healedStep)
+        return StepOutcome(true, "${step.describe()} [AI healed]", healedStep = healedStep)
     }
 
     private fun resolveHealConfig(cfg: ProviderConfig): ProviderConfig? {

@@ -38,7 +38,7 @@ object RoutineExecutor {
         routine.steps.forEachIndexed { idx, step ->
             val axBefore = ControlAccessibilityService.instance
             val revBefore = axBefore?.currentUiRevision() ?: 0L
-            val nextHint = routine.steps.getOrNull(idx + 1)?.describe(false).orEmpty()
+            val nextHint = routine.steps.getOrNull(idx + 1)?.describe().orEmpty()
             val (ok, detail) = try {
                 when (step.type) {
                     RoutineStepType.OPEN_APP -> AppLauncher.openApp(appCtx, step.arg1)
