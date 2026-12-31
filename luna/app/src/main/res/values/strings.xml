@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUNA</string>
+    <string name="input_hint">Ask LUNA…</string>
+    <string name="mic">Mic</string>
+    <string name="send">Send</string>
+    <string name="key">Key</string>
+    <string name="access">Access</string>
+    <string name="accessibility_description">LUNA reads the text on screen and taps, types, or scrolls only when you ask it to.</string>
+</resources>
